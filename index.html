@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Student Management System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(120deg, #4e54c8, #8f94fb);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #fff;
+            width: 95%;
+            max-width: 1100px;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h1,h6 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #4e54c8;
+        }
+        .h6{
+            font-size: 30%;
+            margin-top: 10px;
+        }
+
+        .form-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .form-group input {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            background: #4e54c8;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #2e32a8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #4e54c8;
+            color: white;
+        }
+
+        th,
+        td {
+            padding: 8px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tbody tr:hover {
+            background: #f2f2f2;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Student Management System</h1>
+            
+
+        <div class="form-group">
+            <input type="text" id="name" placeholder="Student Name">
+            <input type="number" id="regno" placeholder="Register Number">
+            <input type="number" id="m1" placeholder="mark 1">
+            <input type="number" id="m2" placeholder="mark 2">
+            <input type="number" id="m3" placeholder="mark 3">
+            <input type="number" id="m4" placeholder="mark 4">
+            <input type="number" id="m5" placeholder="mark 5">
+        </div>
+
+        <div class="buttons">
+            <button onclick="addStudent()">Add Student</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Reg No</th>
+                    <th>Sub1</th>
+                    <th>Sub2</th>
+                    <th>Sub3</th>
+                    <th>Sub4</th>
+                    <th>Sub5</th>
+                    <th>Total</th>
+                    <th>Grade</th>
+                </tr>
+               
+            </thead>
+            
+            <tbody id="tableBody"></tbody>
+        </table>
+        <br>
+        <br>
+         <h6>Student Management by suhiii</h6>
+    </div>
+
+    <script>
+        let students = [];
+
+        function calculateGrade(total) {
+            if (total >= 400) return "A";
+            if (total >= 300) return "B";
+            if (total >= 200) return "C";
+            if (total >= 150) return "D";
+            return "Fail";
+        }
+
+        function addStudent() {
+            const name = document.getElementById("name").value;
+            const regno = document.getElementById("regno").value;
+
+            const m1 = Number(document.getElementById("m1").value);
+            const m2 = Number(document.getElementById("m2").value);
+            const m3 = Number(document.getElementById("m3").value);
+            const m4 = Number(document.getElementById("m4").value);
+            const m5 = Number(document.getElementById("m5").value);
+
+            if (!name || !regno) {
+                alert("Please fill all student details");
+                return;
+            }
+
+            const total = m1 + m2 + m3 + m4 + m5;
+            const grade = calculateGrade(total);
+
+            students.push({ name, regno, m1, m2, m3, m4, m5, total, grade });
+            renderTable();
+            clearInputs();
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById("tableBody");
+            tbody.innerHTML = "";
+
+            students.forEach(s => {
+                tbody.innerHTML += `
+                <tr>
+                    <td>${s.name}</td>
+                    <td>${s.regno}</td>
+                    <td>${s.m1}</td>
+                    <td>${s.m2}</td>
+                    <td>${s.m3}</td>
+                    <td>${s.m4}</td>
+                    <td>${s.m5}</td>
+                    <td>${s.total}</td>
+                    <td>${s.grade}</td>
+                </tr>
+                         
+    
+                `;
+       
+
+            });
+
+        }
+        function clearInputs() {
+            document.querySelectorAll("input").forEach(input => input.value = "");
+        }
+    </script>
+
+</body>
+
+</html>
